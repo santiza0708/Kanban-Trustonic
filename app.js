@@ -344,6 +344,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // Load data from localStorage or fallback to defaults
 function loadData() {
+  const CURRENT_VERSION = "v2.2";
+  const localVersion = localStorage.getItem("trustonic_version");
+  
+  if (localVersion !== CURRENT_VERSION) {
+    localStorage.removeItem("trustonic_initiatives");
+    localStorage.removeItem("trustonic_tasks");
+    localStorage.removeItem("trustonic_collapsed_initiatives");
+    localStorage.setItem("trustonic_version", CURRENT_VERSION);
+  }
+
   const localInitiatives = localStorage.getItem("trustonic_initiatives");
   const localTasks = localStorage.getItem("trustonic_tasks");
   const localCollapsed = localStorage.getItem("trustonic_collapsed_initiatives");
