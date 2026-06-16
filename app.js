@@ -3,9 +3,14 @@
 // Initial Data Structures
 const DEFAULT_INITIATIVES = [
   {
+    id: "Finalizado",
+    name: "Finalizado",
+    cell: "Requerimientos Finalizados"
+  },
+  {
     id: "10767",
     name: "Extensión Proyecto Celulares",
-    cell: "Célula Digi / Integraciones"
+    cell: "JDA / Integraciones"
   },
   {
     id: "11126",
@@ -13,19 +18,19 @@ const DEFAULT_INITIATIVES = [
     cell: "Gestor IMEI"
   },
   {
-    id: "11113",
-    name: "Disponiblizar Data Gestor IMEI",
-    cell: "Power BI / Reportes"
-  },
-  {
     id: "10889",
     name: "Proceso Notificaciones Trustonic",
-    cell: "People / PeopleSoft"
+    cell: "PeopleSoft"
   },
   {
     id: "DigiStock",
-    name: "Célula DIGISTOCK",
-    cell: "DigiStock"
+    name: "Evolutivos DIGISTOCK",
+    cell: "Célula DIGISTOCK"
+  },
+  {
+    id: "11113",
+    name: "Disponiblizar Data Gestor IMEI",
+    cell: "Power BI / Reportes"
   },
   {
     id: "10978",
@@ -43,9 +48,9 @@ const DEFAULT_INITIATIVES = [
     cell: "Pendiente de Clasificación"
   },
   {
-    id: "Finalizado",
-    name: "Finalizado",
-    cell: "Requerimientos Finalizados"
+    id: "CRM",
+    name: "Evolutivos CRM",
+    cell: "Célula CRM"
   }
 ];
 
@@ -79,8 +84,8 @@ const DEFAULT_TASKS = [
     id: "task-3",
     rf: "RF 2.11",
     title: "Ajuste del proceso People ante clientes no registrados en el Gestor de IMEI",
-    initiativeId: "10889",
-    originalInitiativeId: "10889",
+    initiativeId: "SinAsignar",
+    originalInitiativeId: "SinAsignar",
     priority: "Baja",
     status: "Pendiente",
     progress: 0,
@@ -91,8 +96,8 @@ const DEFAULT_TASKS = [
     id: "task-4",
     rf: "RF 2.4",
     title: "Envío automático del Documento de Reserva de Dominio al cliente",
-    initiativeId: "10889",
-    originalInitiativeId: "10889",
+    initiativeId: "SinAsignar",
+    originalInitiativeId: "SinAsignar",
     priority: "Alta",
     status: "Pendiente",
     progress: 0,
@@ -115,11 +120,11 @@ const DEFAULT_TASKS = [
     id: "task-6",
     rf: "RF 2.2",
     title: "Visualización del estado del equipo celular en el CRM de Cartera",
-    initiativeId: "10767",
-    originalInitiativeId: "10767",
+    initiativeId: "CRM",
+    originalInitiativeId: "CRM",
     priority: "Alta",
-    status: "En progreso",
-    progress: 50,
+    status: "Pendiente",
+    progress: 0,
     month: "Jun 2026",
     functionalDesc: "El CRM de Cartera debe mostrar el estado actual del equipo celular asociado a una factura (estado previo a Trustonic). Esta funcionalidad aplica únicamente para facturas con equipos celulares y debe estar disponible para los agentes de cartera durante su gestión."
   },
@@ -140,8 +145,8 @@ const DEFAULT_TASKS = [
     id: "task-8",
     rf: "RF 2.3",
     title: "Encolamiento y reprocesamiento automático de peticiones fallidas",
-    initiativeId: "10767",
-    originalInitiativeId: "10767",
+    initiativeId: "DigiStock",
+    originalInitiativeId: "DigiStock",
     priority: "Alta",
     status: "En progreso",
     progress: 50,
@@ -152,8 +157,8 @@ const DEFAULT_TASKS = [
     id: "task-9",
     rf: "RF 2.13",
     title: "Recepción de notificaciones de Trustonic mediante Webhook",
-    initiativeId: "10767",
-    originalInitiativeId: "10767",
+    initiativeId: "SinAsignar",
+    originalInitiativeId: "SinAsignar",
     priority: "Baja",
     status: "Pendiente",
     progress: 0,
@@ -272,8 +277,8 @@ const DEFAULT_TASKS = [
     id: "task-19",
     rf: "RF 2.18",
     title: "Envío registro solo de marcas que se pueden bloquear",
-    initiativeId: "DigiStock",
-    originalInitiativeId: "DigiStock",
+    initiativeId: "SinAsignar",
+    originalInitiativeId: "SinAsignar",
     priority: "Alta",
     status: "Pendiente",
     progress: 0,
@@ -284,8 +289,8 @@ const DEFAULT_TASKS = [
     id: "task-20",
     rf: "RF 2.1",
     title: "Consistencia de la factura con 14 dígitos en los sistemas de información",
-    initiativeId: "DigiStock",
-    originalInitiativeId: "DigiStock",
+    initiativeId: "SinAsignar",
+    originalInitiativeId: "SinAsignar",
     priority: "Media",
     status: "Pendiente",
     progress: 0,
@@ -296,8 +301,8 @@ const DEFAULT_TASKS = [
     id: "task-21",
     rf: "RF 2.12",
     title: "Registro de múltiples IMEI asociados a una misma factura",
-    initiativeId: "DigiStock",
-    originalInitiativeId: "DigiStock",
+    initiativeId: "SinAsignar",
+    originalInitiativeId: "SinAsignar",
     priority: "Media",
     status: "Pendiente",
     progress: 0,
