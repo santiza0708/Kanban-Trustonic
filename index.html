@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seguimiento Trustonic Fase 2 - Tablero Kanban</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Tablero Kanban interactivo para el seguimiento de la Fase 2 del proyecto Trustonic. Agrupación por iniciativas, estados, meses y prioridades.">
+  <meta name="author" content="Antigravity Coding Assistant">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- App Container -->
+  <div class="app-container">
+    
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-main">
+        <div class="brand">
+          <div class="logo-icon"><i class="fa-solid fa-square-poll-vertical"></i></div>
+          <div>
+            <h1>Trustonic <span class="accent">Fase 2</span></h1>
+            <p class="subtitle">Tablero de Seguimiento de Iniciativas y Requerimientos</p>
+          </div>
+        </div>
+        
+        <!-- Controls in Header -->
+        <div class="header-actions">
+          <button id="btn-print-report" class="btn btn-secondary" onclick="printRequirementsReport()">
+            <i class="fa-solid fa-print"></i> Reporte PDF
+          </button>
+          <button id="btn-new-task" class="btn btn-primary admin-only" onclick="openNewTaskModal()">
+            <i class="fa-solid fa-plus"></i> Nuevo Requerimiento
+          </button>
+          <button id="btn-manage-initiatives" class="btn btn-secondary admin-only" onclick="openInitiativeModal()">
+            <i class="fa-solid fa-folder-tree"></i> Gestionar Contenedores
+          </button>
+          <button id="btn-reset" class="btn btn-secondary admin-only" onclick="resetInitialData()">
+            <i class="fa-solid fa-rotate-left"></i> Restablecer Datos
+          </button>
+          <button id="btn-export" class="btn btn-secondary admin-only" onclick="exportData()" title="Exportar Datos JSON">
+            <i class="fa-solid fa-file-export"></i>
+          </button>
+          <button id="btn-import" class="btn btn-secondary admin-only" onclick="triggerImport()" title="Importar Datos JSON">
+            <i class="fa-solid fa-file-import"></i>
+          </button>
+          <input type="file" id="import-file-input" style="display: none;" onchange="importData(event)" accept=".json">
+        </div>
+      </div>
+
+      <!-- KPI Dashboard Panel -->
+      <div class="kpi-panel">
+        <div class="kpi-card progress-kpi">
+          <div class="kpi-header">
+            <span class="kpi-title">Progreso General</span>
+            <span id="kpi-overall-percentage" class="kpi-value">0%</span>
+          </div>
+          <div class="progress-bar-container">
+            <div id="kpi-progress-bar" class="progress-bar" style="width: 0%"></div>
+          </div>
+          <span class="kpi-detail" id="kpi-progress-details">0 de 0 requerimientos completados</span>
+        </div>
+        
+        <div class="kpi-stats-grid">
+          <div id="kpi-card-pendiente" class="kpi-stat-card state-pendiente" onclick="toggleStatusFilter('Pendiente')">
+            <div class="stat-icon"><i class="fa-solid fa-hourglass-start"></i></div>
+            <div class="stat-content">
+              <span class="stat-value" id="kpi-count-pendiente">0</span>
+              <span class="stat-label">Pendientes</span>
+            </div>
+          </div>
+          <div id="kpi-card-progreso" class="kpi-stat-card state-progreso" onclick="toggleStatusFilter('En progreso')">
+            <div class="stat-icon"><i class="fa-solid fa-arrows-spin"></i></div>
+            <div class="stat-content">
+              <span class="stat-value" id="kpi-count-progreso">0</span>
+              <span class="stat-label">En Progreso</span>
+            </div>
+          </div>
+          <div id="kpi-card-hecho" class="kpi-stat-card state-hecho" onclick="toggleStatusFilter('Hecho')">
+            <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="stat-content">
+              <span class="stat-value" id="kpi-count-hecho">0</span>
+              <span class="stat-label">Hechos</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- Initiative Filter Cards -->
+    <div id="initiative-filters-container" class="initiative-filters">
+      <!-- Dynamic initiative filter cards will be injected here -->
+    </div>
+
+    <!-- Toolbar / Filters -->
+    <div class="toolbar">
+      <div class="filter-group search-bar-container">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="search-input" placeholder="Buscar por ID o título de requerimiento..." oninput="handleFiltersChange()">
+      </div>
+      
+      <div class="toolbar-right">
+        <div class="filter-group">
+          <label for="priority-filter"><i class="fa-solid fa-filter"></i> Prioridad:</label>
+          <select id="priority-filter" onchange="handleFiltersChange()">
+            <option value="all">Todas</option>
+            <option value="Crítica">Crítica</option>
+            <option value="Alta">Alta</option>
+            <option value="Media">Media</option>
+            <option value="Baja">Baja</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Board Container -->
+    <main id="board-container" class="board-container">
+      <!-- Dynamic board content goes here -->
+    </main>
+
+  </div>
+
+  <!-- Edit Task Modal -->
+  <div id="task-modal" class="modal">
+    <div class="modal-content glass">
+      <div class="modal-header">
+        <h2 id="modal-title-text">Editar Requerimiento</h2>
+        <span class="close-btn" onclick="closeTaskModal()">&times;</span>
+      </div>
+      <form id="task-form" onsubmit="saveTask(event)">
+        <input type="hidden" id="modal-task-id">
+        
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label for="modal-task-rf">ID Requerimiento (p.ej. RF 2.8)</label>
+            <input type="text" id="modal-task-rf" required placeholder="RF 2.X">
+          </div>
+          <div class="form-group flex-2">
+            <label for="modal-task-title">Título del Requerimiento</label>
+            <input type="text" id="modal-task-title" required placeholder="Describa el requerimiento funcional">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="modal-task-priority">Prioridad</label>
+            <select id="modal-task-priority">
+              <option value="Crítica">Crítica</option>
+              <option value="Alta">Alta</option>
+              <option value="Media">Media</option>
+              <option value="Baja">Baja</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="modal-task-status">Estado</label>
+            <select id="modal-task-status" onchange="handleModalStatusChange(this.value)">
+              <option value="Pendiente">Pendiente</option>
+              <option value="En progreso">En progreso</option>
+              <option value="Hecho">Hecho</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="modal-task-progress">Progreso (%)</label>
+            <div class="progress-input-group">
+              <input type="number" id="modal-task-progress" min="0" max="100" value="0">
+              <span>%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="modal-task-initiative">Iniciativa / Contenedor</label>
+            <select id="modal-task-initiative" required>
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="modal-task-functional-desc">Descripción Funcional</label>
+            <textarea id="modal-task-functional-desc" rows="3" placeholder="Ingrese la descripción funcional detallada (dejar vacío si no aplica)..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="btn-delete-task" class="btn btn-danger" onclick="deleteTaskClick()">
+            <i class="fa-solid fa-trash"></i> Eliminar
+          </button>
+          <div class="right-buttons">
+            <button type="button" class="btn btn-secondary" onclick="closeTaskModal()">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Manage Initiatives Modal -->
+  <div id="initiative-modal" class="modal">
+    <div class="modal-content glass" style="max-width: 750px;">
+      <div class="modal-header">
+        <h2>Gestionar Contenedores / Iniciativas</h2>
+        <span class="close-btn" onclick="closeInitiativeModal()">&times;</span>
+      </div>
+      
+      <!-- Create New Initiative Section -->
+      <div class="initiative-creation-section" style="border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem; margin-bottom: 1.5rem;">
+        <h3 style="font-family: var(--font-title); font-size: 1.1rem; margin-bottom: 1rem; color: var(--brand-black);">Crear Nuevo Contenedor</h3>
+        <form id="initiative-form" onsubmit="createInitiative(event)" style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end;">
+          <div class="form-group" style="flex: 1; min-width: 120px;">
+            <label for="new-init-id">ID / Código (p.ej. 10999)</label>
+            <input type="text" id="new-init-id" required placeholder="Código único">
+          </div>
+          <div class="form-group" style="flex: 2; min-width: 200px;">
+            <label for="new-init-name">Nombre del Contenedor</label>
+            <input type="text" id="new-init-name" required placeholder="Nombre de la iniciativa">
+          </div>
+          <div class="form-group" style="flex: 1.5; min-width: 150px;">
+            <label for="new-init-cell">Célula Responsable</label>
+            <input type="text" id="new-init-cell" required placeholder="Célula a cargo">
+          </div>
+          <button type="submit" class="btn btn-primary" style="height: 40px;">
+            <i class="fa-solid fa-plus"></i> Crear
+          </button>
+        </form>
+      </div>
+
+      <!-- Existing Initiatives List -->
+      <div class="initiative-list-section">
+        <h3 style="font-family: var(--font-title); font-size: 1.1rem; margin-bottom: 1rem; color: var(--brand-black);">Contenedores Activos</h3>
+        <div id="initiative-list-container" style="max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem;">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <div class="form-actions" style="margin-top: 1.5rem; padding-top: 1rem; justify-content: flex-end;">
+        <button type="button" class="btn btn-secondary" onclick="closeInitiativeModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
